@@ -55,10 +55,18 @@ pipeline {
 
         stage("Update K8s Manifests") {
             steps {
-                sh """
-                sed -i "s|${BACKEND_IMAGE}:.*|${BACKEND_IMAGE}:${IMAGE_TAG}|g" k8s/backend-deployment.yaml
-                sed -i "s|${FRONTEND_IMAGE}:.*|${FRONTEND_IMAGE}:${IMAGE_TAG}|g" k8s/frontend-deployment.yaml
-                """
+                withCredentials([usernamePassword(credentialsId: "github-cred", usernameVariable: "GIT_USER", passwordVariable: "GIT_PASS")]) {
+                    sh """
+                    sed -i "s|${BACKEND_IMAGE}:.*|${BACKEND_IMAGE}:${IMAGE_TAG}|g" k8s/backend-deployment.yaml
+                    sed -i "s|${FRONTEND_IMAGE}:.*|${FRONTEND_IMAGE}:${IMAGE_TAG}|g" k8s/frontend-deployment.yaml
+
+                    git config user.email "priyankagomladu21@gmail.com"
+                    git config user.name "priya7116"
+                    git add k8s/backend-deployment.yaml k8s/frontend-deployment.yaml
+                    git commit -m "Update image to ${IMAGE_TAG}"
+                    git push https://\$GIT_USER:\$GIT_PASS@github.com/priya7116/devops-project.git main
+                    """
+                }
             }
         }
 

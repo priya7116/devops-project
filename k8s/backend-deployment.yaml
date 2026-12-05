@@ -25,7 +25,7 @@ spec:
 
         - name: backend
 
-          image: priya7116/backend-img
+          image: priya7116/student-task-backend:v1.0.5
 
           imagePullPolicy: Always
 

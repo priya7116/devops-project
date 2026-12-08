@@ -3,7 +3,7 @@ kind: Deployment
 
 metadata:
   name: frontend 
-  namespace:  
+  namespace: student-app 
 
 spec:
 
